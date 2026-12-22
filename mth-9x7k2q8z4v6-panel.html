@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner - Bosaso Livestock Export</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f7f5;color:#17231d;padding:16px;line-height:1.6}
+.wrap{max-width:900px;margin:auto}
+.card{background:#fff;padding:20px;border-radius:20px;margin:14px 0;box-shadow:0 10px 30px #183d2710;border:1px solid #e3ebe5}
+h1,h2{color:#003d27} h2{border-left:4px solid #62c58b;padding-left:10px;margin-bottom:10px;font-size:20px}
+label{display:block;font-weight:700;color:#003d27;margin:12px 0 5px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dce8df;border-radius:12px;font-size:15px;background:#f8faf8}
+.btn{display:inline-block;background:#003d27;color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;border:0;cursor:pointer;margin:6px 4px 6px 0}
+.btn2{display:inline-block;background:#fff;color:#003d27;padding:12px 20px;border-radius:999px;font-weight:800;border:1px solid #003d27;cursor:pointer;margin:6px 4px 6px 0}
+.del{background:#ffeeee;color:#c00;border:1px solid #ffcccc;padding:10px;border-radius:20px;font-weight:700;cursor:pointer;width:100%;margin-top:10px}
+video{width:100%;max-height:360px;background:#000;border-radius:14px;margin-top:10px}
+.small{font-size:13px;color:#555} .fee{font-size:28px;font-weight:900}
+#ownerPanel{display:none} #denied{display:none;background:#ffeeee;border:1px solid #ffcccc;padding:14px;border-radius:14px;color:#c00;font-weight:700;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card" style="text-align:center"><h1>BOSASO LIVESTOCK EXPORT - MULKIILAHA</h1><p class="small" id="cloudStatus">☁️ Cloud: Hubinaya...</p></div>
+<div class="card" id="loginCard">
+<h2>Galitaan Ammaan Ah</h2>
+<p class="small">Kaliya mth.toreyeh@gmail.com ayaa la oggolaaday.</p>
+<label>Email-ka Mulkiilaha</label>
+<input id="ownerEmail" type="email" value="mth.toreyeh@gmail.com">
+<button class="btn" style="width:100%" onclick="ownerLogin()">GELI</button>
+<p id="authStatus" class="small"></p>
+</div>
+<div id="denied">Gelitaanka waa la diiday.</div>
+<div id="ownerPanel">
+<div class="card"><h2>Ku Soo Dhawow Mulkiilaha</h2><p class="small">Waxaad ku soo gashay: <b id="signedEmail"></b></p><button class="btn2" onclick="ownerLogout()">KA BAX</button> <a class="btn2" href="index.html" style="text-decoration:none">← Dib ugu noqo Website-ka</a><br><button class="btn" style="margin-top:10px" onclick="syncToCloud()">☁️ KAYDI CLOUD-KA HADDA</button><p class="small">Telefoon cusub markaad soo gadato — Login geli oo keliya, wax kasta way soo muuqanayaan.</p></div>
+<div class="card"><h2>⏱ % KHIDMADA</h2>
+<div>Fee-ga Hadda: <span class="fee" id="feeCurrent">3%</span></div>
+<label>Wadarta Heshiiska ($)</label><input id="feeTotal" type="number" value="24000" oninput="calcFee()">
+<label>Service Fee %</label><input id="feePct" type="number" min="0" max="100" step="0.1" value="3" oninput="calcFee()">
+<div style="margin-top:10px"><button class="btn2" onclick="feeStep(-1)">- 1%</button><button class="btn2" onclick="feeStep(0.5)">+ 0.5%</button><button class="btn2" onclick="feeStep(1)">+ 1%</button></div>
+<div style="margin-top:12px;background:#fff8e1;border:1px solid #f7c600;border-radius:12px;padding:12px">Fee: <b id="feeOut">$0.00</b> | Net: <b id="netOut">$0.00</b></div>
+<button class="btn" style="width:100%" onclick="saveFee()">💾 KAYDI % CUSUB</button><p id="feeStatus" class="small"></p>
+</div>
+<div class="card"><h2>🖥 SCREEN</h2>
+<label>USD → OMR</label><input id="rateOMR" type="number" step="0.0001" placeholder="0.385">
+<label>USD → AED</label><input id="rateAED" type="number" step="0.0001" placeholder="3.673">
+<label>Wararka Suuqa</label><textarea id="newsText" rows="3"></textarea>
+<label>Cinwaanka Video-ga</label><input id="adTitle" type="text">
+<button class="btn" onclick="saveScreen()">💾 KAYDI SHAASHADDA</button>
+<button class="btn2" onclick="uploadAdVideo()">+ VIDEO</button>
+<p id="screenStatus" class="small"></p><video id="adVideo" controls playsinline loop muted autoplay></video><p id="adTitleOut" style="font-weight:700"></p>
+<div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn" id="pauseBtn" onclick="togglePause()">⏸ Pause</button><button class="btn2" id="muteBtn" onclick="toggleMute()">🔊 Muted</button></div>
+<label>Volume</label><input id="volRange" type="range" min="0" max="100" value="0" oninput="setVol(this.value)">
+<label>Auto Rotation (sec)</label><input id="rotateSec" type="number" value="30" oninput="saveScreenSilent()">
+<div style="margin-top:10px"><button class="btn" onclick="turnScreen(true)">▶ ON</button><button class="btn2" onclick="turnScreen(false)">⏹ OFF</button></div>
+<p id="screenStateText" class="small"></p>
+</div>
+<div class="card"><h2>🎬 PRODUCT VIDEO</h2>
+<label>Cinwaanka Product Video-ga</label><input id="prodTitle" type="text">
+<button class="btn" onclick="uploadProductVideo()">+ SOO GELI PRODUCT VIDEO</button>
+<p id="prodStatus" class="small"></p><video id="prodVideo" controls playsinline loop muted autoplay></video><p id="prodTitleOut" style="font-weight:700"></p>
+</div>
+<div class="card"><h2>🛒 CART / PRODUCT GALLERY — HALKAN KA TIRTIR + KA BEDDEL</h2>
+<label>Magaca Alaabta</label><input id="gName" type="text" placeholder="Tusaale: Ari - $80">
+<label>Qiimaha ($)</label><input id="gPrice" type="number" placeholder="80">
+<label>Sawirka Alaabta</label><input id="gFile" type="file" accept="image/*">
+<label>Ama Link-ga Sawirka</label><input id="gUrl" type="text" placeholder="https://...">
+<button class="btn" style="width:100%" onclick="addGallery()">➕ KU DAR</button><p id="gStatus" class="small"></p>
+<div id="galleryList"></div>
+<button class="del" onclick="clearGallery()">🗑 TIRTIR ALAABTA OO DHAN</button>
+</div>
+<div class="card"><h2>📦 ORDERS</h2>
+<button class="btn" style="width:100%" onclick="renderOrders()">🔄 CUSBOONAYSI</button>
+<button class="btn2" style="width:100%" onclick="loadOrdersFromCloud()">☁️ KA SOO JIID CLOUD-KA</button>
+<div id="orderSummary" style="padding:10px;background:#fff2c2;border-radius:10px;font-weight:700;margin:10px 0"></div>
+<div id="orderList"></div>
+<button class="del" onclick="clearOrders()">🗑 TIRTIR DALABYADA</button>
+</div>
+</div>
+</div>
+<script>
+var KEY="bosaso_state_v2";
+var OWNER="mth.toreyeh@gmail.com";
+var OWNER_WA1="252907936593";
+var OWNER_WA2="254719775354";
+var SUPA_URL="https://nukkauhdtfihkllhillc.supabase.co/functions/v1/order-clock";
+var SUPA_KEY="sb_publishable_hWWmpq3NMZoBlMdgegynNw_n1lojvDI";
+function getState(){try{var s=JSON.parse(localStorage.getItem(KEY)||"{}"); if(!s.feePct) s.feePct=3; if(!s.gallery) s.gallery=[]; if(!s.orders) s.orders=[]; if(s.screenOn==null) s.screenOn=true; if(s.paused==null) s.paused=false; if(s.muted==null) s.muted=true; if(s.volume==null) s.volume=0; if(!s.rotate) s.rotate=30; return s;}catch(e){return {feePct:3,gallery:[],orders:[],screenOn:true,paused:false,muted:true,volume:0,rotate:30}}}
+function saveState(s){localStorage.setItem(KEY,JSON.stringify(s)); localStorage.setItem("bosaso_fee_pct",String(s.feePct)); localStorage.setItem("bosaso_cart_gallery",JSON.stringify(s.gallery)); syncToCloud();}
+async function syncToCloud(){try{var s=getState(); var r=await fetch(SUPA_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPA_KEY},body:JSON.stringify({action:"save_state",state:s})}); if(r.ok){document.getElementById("cloudStatus").textContent="☁️ Cloud: La kaydiyay ✅";} else {document.getElementById("cloudStatus").textContent="☁️ Cloud: Telefoonkan oo keliya (Local)";}}catch(e){document.getElementById("cloudStatus").textContent="☁️ Cloud: Telefoonkan oo keliya (Local)";}}
+async function loadFromCloud(){try{var r=await fetch(SUPA_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPA_KEY},body:JSON.stringify({action:"load_state"})}); var d=await r.json(); var cs=d.state||d.data||null; if(cs && cs.feePct!=null){localStorage.setItem(KEY,JSON.stringify(cs)); document.getElementById("cloudStatus").textContent="☁️ Cloud: Laga soo jiiday ✅"; return true;}}catch(e){} return false;}
+function esc(v){return String(v==null?"":v).replace(/[&<>\"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(v){return "$"+Number(v||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function ownerLogin(){var e=(document.getElementById("ownerEmail").value||"").trim().toLowerCase(); if(e!==OWNER){document.getElementById("denied").style.display="block"; document.getElementById("authStatus").textContent="Kaliya email-ka mulkiilaha."; return;} localStorage.setItem("bosaso_owner_session",e); showPanel(e);}
+function ownerLogout(){localStorage.removeItem("bosaso_owner_session"); location.reload();}
+async function showPanel(e){document.getElementById("loginCard").style.display="none"; document.getElementById("denied").style.display="none"; document.getElementById("ownerPanel").style.display="block"; document.getElementById("signedEmail").textContent=e; await loadFromCloud(); loadAll(); loadOrdersFromCloud(); setInterval(loadOrdersFromCloud,15000);}
+function checkSession(){var s=localStorage.getItem("bosaso_owner_session"); if(s===OWNER) showPanel(s);}
+function calcFee(){var t=Number(document.getElementById("feeTotal").value||0); var p=Number(document.getElementById("feePct").value||0); var fee=t*(p/100); document.getElementById("feeOut").textContent=money(fee); document.getElementById("netOut").textContent=money(t-fee); return {total:t,pct:p,fee:fee,net:t-fee};}
+function feeStep(d){var i=document.getElementById("feePct"); i.value=(Number(i.value||0)+d).toFixed(1); calcFee();}
+function saveFee(){var c=calcFee(); var s=getState(); s.feePct=c.pct; saveState(s); document.getElementById("feeCurrent").textContent=c.pct+"%"; document.getElementById("feeStatus").textContent="✅ La kaydiyay Cloud-ka + Telefoonka."; renderOrders();}
+function loadAll(){var s=getState(); document.getElementById("feePct").value=s.feePct; document.getElementById("feeCurrent").textContent=s.feePct+"%"; document.getElementById("rateOMR").value=s.usd_omr||""; document.getElementById("rateAED").value=s.usd_aed||""; document.getElementById("newsText").value=s.news||""; document.getElementById("adTitle").value=s.adTitle||""; document.getElementById("rotateSec").value=s.rotate; document.getElementById("volRange").value=s.volume; if(s.adVideo){var v=document.getElementById("adVideo"); v.src=s.adVideo; v.muted=true; v.loop=true; v.play().catch(function(){});} document.getElementById("adTitleOut").textContent=s.adTitle||""; if(s.prodVideo){var pv=document.getElementById("prodVideo"); pv.src=s.prodVideo; pv.muted=true; pv.loop=true; pv.play().catch(function(){});} document.getElementById("prodTitleOut").textContent=s.prodTitle||""; calcFee(); updateScreenUI(); renderGallery(); renderOrders();}
+function saveScreen(){var s=getState(); s.usd_omr=Number(document.getElementById("rateOMR").value||0); s.usd_aed=Number(document.getElementById("rateAED").value||0); s.news=document.getElementById("newsText").value||""; s.adTitle=document.getElementById("adTitle").value||""; s.rotate=Number(document.getElementById("rotateSec").value||30); saveState(s); document.getElementById("screenStatus").textContent="✅ La kaydiyay Cloud-ka."; document.getElementById("adTitleOut").textContent=s.adTitle;}
+function saveScreenSilent(){var s=getState(); s.rotate=Number(document.getElementById("rotateSec").value||30); saveState(s);}
+function togglePause(){var s=getState(); s.paused=!s.paused; saveState(s); updateScreenUI();}
+function toggleMute(){var s=getState(); s.muted=!s.muted; if(!s.muted&&s.volume===0) s.volume=80; saveState(s); updateScreenUI();}
+function setVol(v){var s=getState(); s.volume=Number(v); s.muted=Number(v)===0; saveState(s); updateScreenUI();}
+function turnScreen(on){var s=getState(); s.screenOn=on; saveState(s); updateScreenUI();}
+function updateScreenUI(){var s=getState(); var v=document.getElementById("adVideo"); if(v){v.muted=s.muted; v.volume=s.volume/100; if(s.paused) v.pause(); else if(s.screenOn) v.play().catch(function(){});} document.getElementById("pauseBtn").textContent=s.paused?"▶ Play":"⏸ Pause"; document.getElementById("muteBtn").textContent=s.muted?"🔇 Muted":"🔊 Muted"; document.getElementById("screenStateText").textContent="Screen: "+(s.screenOn?"ON":"OFF")+" | "+(s.paused?"Paused":"Playing")+" | Volume "+s.volume+"%";}
+function fileToData(f,cb){var r=new FileReader(); r.onload=function(e){cb(e.target.result)}; r.readAsDataURL(f);}
+function pickVideo(cb){var i=document.createElement("input"); i.type="file"; i.accept="video/*"; i.onchange=function(){var f=i.files[0]; if(f) cb(f);}; i.click();}
+function uploadAdVideo(){pickVideo(function(f){fileToData(f,function(data){try{var s=getState(); s.adVideo=data; s.adTitle=document.getElementById("adTitle").value||f.name; saveState(s); var v=document.getElementById("adVideo"); v.src=data; v.muted=true; v.loop=true; v.play().catch(function(){}); document.getElementById("adTitleOut").textContent=s.adTitle; document.getElementById("screenStatus").textContent="✅ Video la kaydiyay Cloud-ka.";}catch(e){document.getElementById("screenStatus").textContent="Video weyn. Dooro ka yar 15MB.";}});});}
+function uploadProductVideo(){pickVideo(function(f){fileToData(f,function(data){try{var s=getState(); s.prodVideo=data; s.prodTitle=document.getElementById("prodTitle").value||f.name; saveState(s); var v=document.getElementById("prodVideo"); v.src=data; v.muted=true; v.loop=true; v.play().catch(function(){}); document.getElementById("prodTitleOut").textContent=s.prodTitle; document.getElementById("prodStatus").textContent="✅ Product Video la kaydiyay.";}catch(e){document.getElementById("prodStatus").textContent="Video weyn. Dooro ka yar 15MB.";}});});}
+function renderGallery(){var s=getState(); var b=document.getElementById("galleryList"); if(!s.gallery.length){b.innerHTML='<p class="small">Weli alaab ma jirto.</p>'; return;} b.innerHTML=s.gallery.map(function(x,i){return '<div style="padding:10px;border:1px solid #e3ebe5;border-radius:10px;margin:6px 0;display:flex;gap:10px;align-items:center">'+(x.img?'<img src="'+x.img+'" style="width:60px;height:60px;object-fit:cover;border-radius:10px">':"")+'<div style="flex:1"><b>'+esc(x.name)+'</b><br>'+money(x.price)+'</div><button class="btn2" style="margin:0" onclick="editGallery('+i+')">✏️ BEDDEL</button><button class="del" style="width:auto;margin:0" onclick="delGallery('+i+')">🗑</button></div>'}).join("");}
+function editGallery(i){var s=getState(); var x=s.gallery[i]; var n=prompt("Magac cusub:",x.name); if(n==null) return; var p=prompt("Qiimo cusub ($):",x.price); if(p==null) return; s.gallery[i].name=n; s.gallery[i].price=Number(p)||0; saveState(s); renderGallery();}
+function delGallery(i){if(!confirm("Tirtir alaabtan?"))return; var s=getState(); s.gallery.splice(i,1); saveState(s); renderGallery();}
+function clearGallery(){if(!confirm("Tirtir alaabta oo dhan?"))return; var s=getState(); s.gallery=[]; saveState(s); renderGallery();}
+function addGallery(){var n=document.getElementById("gName").value||""; var p=Number(document.getElementById("gPrice").value||0); var u=document.getElementById("gUrl").value||""; var f=document.getElementById("gFile").files[0]; if(!n){document.getElementById("gStatus").textContent="Geli magaca."; return;} var done=function(img){var s=getState(); s.gallery.unshift({name:n,price:p,img:img,time:Date.now()}); saveState(s); renderGallery(); document.getElementById("gName").value=""; document.getElementById("gPrice").value=""; document.getElementById("gUrl").value=""; document.getElementById("gFile").value=""; document.getElementById("gStatus").textContent="✅ La daray + Cloud-ka la kaydiyay.";}; if(f) fileToData(f,done); else done(u);}
+function renderOrders(){var s=getState(); var box=document.getElementById("orderList"); var sum=document.getElementById("orderSummary"); var total=0, fees=0; s.orders.forEach(function(o){total+=Number(o.total||0); fees+=Number(o.fee||0);}); sum.textContent="ORDERS: "+s.orders.length+" | CONTRACT: "+money(total)+" | FEES ("+s.feePct+"%): "+money(fees); if(!s.orders.length){box.innerHTML='<p class="small">Weli Order ma jiro.</p>'; return;} box.innerHTML=s.orders.map(function(o,i){var calc=o.total*(s.feePct/100); return '<div style="background:#fff;border:1px solid #dbe4ff;border-radius:12px;padding:12px;margin:10px 0"><b>ORDER #'+(i+1)+' — '+esc(o.type||"")+'</b> — '+(o.confirmed?"✅ CONFIRMED":"⏳ SUGAYA")+'<div class="small">Buyer: '+esc(o.buyer||"—")+' | Seller: '+esc(o.seller||"—")+'<br>Qty: '+esc(o.qty||"")+' | Total: '+money(o.total)+' | Fee: '+money(calc)+' | Net: '+money(o.total-calc)+'</div><label>Final Unit Price ($)</label><input id="price-'+i+'" type="number" step="0.01" placeholder="e.g. 75"><button class="btn" onclick="confirmOrder('+i+')">CONFIRM PRICE</button><button class="btn2" onclick="sendWhatsApp('+i+')">📲 WHATSAPP</button><button class="del" onclick="delOrder('+i+')">DELETE</button></div>'}).join("");}
+function confirmOrder(i){var p=Number(document.getElementById("price-"+i).value||0); if(!p||p<=0){alert("Geli qiimo sax ah."); return;} var s=getState(); var o=s.orders[i]; o.unit=p; o.total=p*Number(o.qty||1); o.fee=o.total*(s.feePct/100); o.net=o.total-o.fee; o.confirmed=true; saveState(s); renderOrders(); alert("✅ Confirmed. Fee: "+money(o.fee)+" | Net: "+money(o.net));}
+function delOrder(i){if(!confirm("Tirtir Order-kan?"))return; var s=getState(); s.orders.splice(i,1); saveState(s); renderOrders();}
+function clearOrders(){if(!confirm("Tirtir dalabyada oo dhan?"))return; var s=getState(); s.orders=[]; saveState(s); renderOrders();}
+async function loadOrdersFromCloud(){try{var r=await fetch(SUPA_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPA_KEY},body:JSON.stringify({action:"list"})}); var d=await r.json(); var cloud=d.orders||d.data||[]; if(!cloud.length) return; var s=getState(); var before=s.orders.length; cloud.forEach(function(co){var o=co.order||co; var key=(o.buyer||"")+"|"+(o.seller||"")+"|"+(o.qty||"")+"|"+(o.total||""); var exists=s.orders.some(function(x){return ((x.buyer||"")+"|"+(x.seller||"")+"|"+(x.qty||"")+"|"+(x.total||""))===key;}); if(!exists) s.orders.unshift(o);}); if(s.orders.length!==before){saveState(s); renderOrders();}}catch(e){}}
+function sendWhatsApp(i){var s=getState(); var o=s.orders[i]; var msg="BOSASO LIVESTOCK EXPORT\nOrder #"+(i+1)+"\nType: "+(o.type||"")+"\nQty: "+(o.qty||"")+"\nTotal: "+money(o.total)+"\nFee ("+s.feePct+"%): "+money(o.fee||0)+"\nNet: "+money(o.net||0); var seller=o.sellerPhone||""; if(seller){window.open("https://wa.me/"+seller.replace(/\D/g,"")+"?text="+encodeURIComponent(msg),"_blank");} setTimeout(function(){window.open("https://wa.me/"+OWNER_WA1+"?text="+encodeURIComponent("OWNER COPY\n"+msg),"_blank");},600); setTimeout(function(){window.open("https://wa.me/"+OWNER_WA2+"?text="+encodeURIComponent("OWNER COPY\n"+msg),"_blank");},1200); alert("WhatsApp waa la furay.");}
+checkSession(); calcFee();
+</script>
+<!-- 📹 OWNER VIDEO UPLOAD - Supabase -->
+<input type="file" id="ownerVideoInput" accept="video/*" style="display:none">
+<button onclick="document.getElementById('ownerVideoInput').click()" style="padding:12px 20px;background:#f7c600;border:none;border-radius:20px;font-weight:bold">📹 Soo Geli Video</button>
+<p id="ownerVideoStatus"></p>
+<script>
+document.getElementById('ownerVideoInput').addEventListener('change', async function(e){
+  var file = e.target.files[0];
+  if(!file) return;
+  var st = document.getElementById('ownerVideoStatus');
+  st.textContent = "Waa la soo gelinayaa...";
+  var SUPA_URL = "https://nukkauhdtfihkllhillc.supabase.co";
+  var SUPA_KEY = "sb_publishable_hWWmpq3NMZoBlMdgegynNw_n1lojvDI";
+  var fileName = Date.now() + "-" + file.name.replace(/[^a-zA-Z0-9.-]/g,"_");
+  try{
+    var up = await fetch(SUPA_URL + "/storage/v1/object/international-media/" + fileName, {
+      method: "POST",
+      headers: { "apikey": SUPA_KEY, "Authorization": "Bearer " + SUPA_KEY, "Content-Type": file.type },
+      body: file
+    });
+    if(!up.ok) throw new Error("Upload fashilmay");
+    var videoUrl = SUPA_URL + "/storage/v1/object/public/international-media/" + fileName;
+    var list = JSON.parse(localStorage.getItem("bosaso_videos")||"[]");
+    list.unshift(videoUrl);
+    localStorage.setItem("bosaso_videos", JSON.stringify(list));
+    await fetch(SUPA_URL + "/functions/v1/order-clock", {
+      method:"POST",
+      headers:{"Content-Type":"application/json","apikey":SUPA_KEY},
+      body: JSON.stringify({action:"save_video", video_url: videoUrl})
+    });
+    st.textContent = "✅ Video waa la geliyay - Website-ka ayaa tusi doona";
+  }catch(err){ st.textContent = "❌ " + err.message; }
+});
+</script>
+<!-- 🌍 SHAASHADDA CAALAMIGA AH - VIDEO DISPLAY -->
+<div id="globalVideos" style="margin:16px 0"></div>
+<script>
+(function(){
+  var box = document.getElementById("globalVideos");
+  if(!box) return;
+  var SUPA_URL = "https://nukkauhdtfihkllhillc.supabase.co";
+  var SUPA_KEY = "sb_publishable_hWWmpq3NMZoBlMdgegynNw_n1lojvDI";
+  async function loadVideos(){
+    try{
+      var r = await fetch(SUPA_URL + "/storage/v1/object/list/international-media", {
+        method:"POST",
+        headers:{"Content-Type":"application/json","apikey":SUPA_KEY,"Authorization":"Bearer "+SUPA_KEY},
+        body: JSON.stringify({limit: 20, offset: 0, sortBy:{column:"created_at",order:"desc"}})
+      });
+      var d = await r.json();
+      var urls = [];
+      if(Array.isArray(d)){
+        d.forEach(function(f){
+          if(f.name && f.name.match(/\.(mp4|webm|mov|m4v)$/i)){
+            urls.push(SUPA_URL + "/storage/v1/object/public/international-media/" + f.name);
+          }
+        });
+      }
+      if(urls.length===0) return;
+      box.innerHTML = "<h3>📹 Videos</h3>" + urls.map(function(u){
+        return '<video controls autoplay muted loop style="width:100%;border-radius:12px;margin-bottom:12px" src="'+u+'"></video>';
+      }).join("");
+    }catch(e){}
+  }
+  loadVideos();
+})();
+</script>
+</body>
+</html>
