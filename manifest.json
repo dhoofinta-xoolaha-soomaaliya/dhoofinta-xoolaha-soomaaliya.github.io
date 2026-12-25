@@ -1,0 +1,23 @@
+{
+  "name": "BOSASO LIVESTOCK EXPORT",
+  "short_name": "BOSASO EXPORT",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#008060",
+  "icons": [
+    {
+      "src": "icon-192.png.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
