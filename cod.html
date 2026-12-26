@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codka Dalabka</title>
+<style>
+body{font-family:Arial,sans-serif;text-align:center;padding:40px 20px;background:#fff}
+h2{font-size:28px}
+audio{width:100%;max-width:500px;margin:30px auto;display:block}
+p{color:#666}
+a{display:inline-block;margin-top:15px;background:#16a34a;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+<h2>🎙️ Codka Dalabka</h2>
+<audio id="player" controls preload="auto"></audio>
+<p id="msg">Codku waa soo socdaa...</p>
+<a id="dl" href="#" download>⬇️ Codka Soo Dejiso</a>
+<script>
+const SUPABASE_URL="https://nukkauhdtfihkllhillc.supabase.co";
+let v=new URLSearchParams(location.search).get('v');
+let player=document.getElementById('player');
+let msg=document.getElementById('msg');
+if(!v){
+  msg.textContent="❌ Link-ga codku waa dhiman yahay";
+}else{
+  let url=SUPABASE_URL+"/storage/v1/object/public/voice-orders/"+encodeURIComponent(v);
+  player.src=url;
+  document.getElementById('dl').href=url;
+  player.onloadedmetadata=function(){msg.textContent="▶️ Play riix si aad u dhagaysato";};
+  player.onerror=function(){msg.textContent="❌ Codku ma soo gaarin, Supabase bucket-ka Public ka dhig";};
+}
+</script>
+</body>
+</html>
