@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="so"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codka Dalabka</title></head>
+<body style="font-family:Arial;text-align:center;padding:40px 20px;background:#f4f6f5">
+<h2>🎙️ Codka Dalabka</h2>
+<p>Play-ga riix si aad u dhageysato</p>
+<audio id="a" controls autoplay style="width:100%;max-width:400px;margin-top:20px"></audio>
+<script>
+let v=new URLSearchParams(location.search).get('v');
+document.getElementById('a').src=
+'https://nukkauhdtfihkllhillc.supabase.co/storage/v1/object/public/voice-orders/'+v;
+</script>
+</body></html>
