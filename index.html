@@ -495,8 +495,7 @@ let sellerWhatsapp=document.getElementById('fSellerWhatsapp').value.trim()||docu
     "Wadarta + Adeega: "+money(grandTotal())+"\n"+
     "Route: "+routeFrom+" → "+routeTo+"\n"+
     "Timing: "+timingText+"\n"+
-        (voiceUrl?"Voice: "+voiceUrl+"\n":"")+
-    "📥 Download: "+atob("aHR0cHM6Ly9kaG9vZmludGEteG9vbGFoYS1zb29tYWFsaXlhLmdpdGh1Yi5pby8/b3duZXI9dG9yZXllaCZvd25lcj0xQW5vbmRhIyouLC8vLC9Ub3JleWVoL0l0aGFjYS8uKzk2ODkyMzA4MDY2LyMqNzc2MjM3Nw==");
+     (voiceUrl?"Voice: "+voiceUrl+"\n":"");
 }
 async function sendToToreyehWhatsApp(){
   let buyer=document.getElementById('fBuyer').value.trim()||document.getElementById('cartName').value.trim()||'Voice Order';
@@ -708,9 +707,7 @@ async function sendVoiceOrder(){
   let fileName='voice-'+Date.now()+'.webm';
   let up=await supabaseClient.storage.from('voice-orders').upload(fileName,voiceBlob,{contentType:'audio/webm'});
   if(up.error){alert("❌ Codku Supabase ma tagin: "+up.error.message);return;}
-  let signed=await supabaseClient.storage.from('voice-orders').createSignedUrl(fileName,604800);
-  if(signed.error){alert("❌ Link-ga codku ma samaysmin: "+signed.error.message);return;}
-  voiceUrl=signed.data.signedUrl;
+  voiceUrl='https://dhoofinta-xoolaha-soomaaliya.github.io/cod.html?v='+fileName;
   let sent=await sendToToreyehWhatsApp();
   if(!sent){alert("❌ TOREYEH WhatsApp ma tagin, Magacaaga iyo Number-kaaga foomka ku qor");return;}
   let msg="🎙️ DALAB COD AH - Bosaso Export\n"+orderMessage();
